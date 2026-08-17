@@ -2,34 +2,28 @@ import allure
 from playwright.sync_api import expect
 
 from pages.apps_page import AppsPage
-from test_data.apps import TELEGRAM
+from test_data.apps import INSTAGRAM
 
 
 @allure.feature("Apps")
-@allure.story("Add a tracked app")
+@allure.story("Find a tracked app")
 @allure.severity(allure.severity_level.CRITICAL)
-@allure.title("User can add a Google Play app to the workspace")
-def test_user_can_add_google_play_app(authenticated_page) -> None:
+@allure.title("User can find a tracked app and open its overview")
+def test_user_can_find_tracked_app_and_open_overview(authenticated_page) -> None:
     apps_page = AppsPage(authenticated_page)
 
-    with allure.step("Open My apps and reset Telegram test data"):
+    with allure.step("Open My apps"):
         apps_page.open()
-        apps_page.remove_tracked_app_if_present(TELEGRAM.name)
 
-    with allure.step("Search Google Play by Telegram store URL"):
-        apps_page.search_google_play_app(TELEGRAM.store_url)
-        apps_page.wait_for_search_result(TELEGRAM.store_id)
+    with allure.step("Find Instagram in the workspace"):
+        apps_page.search_app(INSTAGRAM.name)
+        expect(apps_page.app(INSTAGRAM.name)).to_be_visible()
 
-    with allure.step("Add Telegram to the workspace"):
-        apps_page.track_search_result()
-        expect(apps_page.app_added_message).to_be_visible()
-
-    with allure.step("Verify Telegram persists in My apps"):
-        apps_page.open()
-        apps_page.reload()
-        expect(apps_page.tracked_app(TELEGRAM.name)).to_be_visible()
+    with allure.step("Open Instagram overview"):
+        apps_page.open_app(INSTAGRAM.name)
+        apps_page.wait_for_app_overview()
         allure.attach(
             authenticated_page.screenshot(full_page=True),
-            name="Telegram tracked in workspace",
+            name="Instagram overview",
             attachment_type=allure.attachment_type.PNG,
         )

@@ -2,11 +2,11 @@
 
 ## Critical Scenario
 
-An authenticated user adds a public Google Play app to their AppFollow workspace and sees it in My apps.
+An authenticated user finds a tracked app in My apps and opens its overview.
 
 ## Why This Is Critical
 
-Adding an app is the prerequisite for receiving app-store data and using AppFollow's monitoring features. If a user cannot find and track an app, the workspace has no data to analyze, so the core value of the product is unavailable.
+Workspaces can contain many apps, so users must be able to find the required one before reviewing its data or managing it. If search or opening the app overview fails, the monitoring data is inaccessible and the primary workflow of the page is blocked.
 
 ## Stack
 
@@ -36,7 +36,7 @@ APPFOLLOW_PASSWORD=replace-with-test-account-password
 
 ## Test Data
 
-The workspace needs one available app slot after removing Telegram, if present. The test removes Telegram before it starts to make repeat runs possible, then leaves Telegram tracked for inspection after a successful run.
+The dedicated test account must complete onboarding with Instagram added to the workspace.
 
 ## Run
 
@@ -97,13 +97,12 @@ poetry run playwright show-trace test-results/<test-artifact>/trace.zip
 
 - UI login with a dedicated test account.
 - Navigation from the Home hub to My apps.
-- Google Play app search by a stable direct store URL.
-- Exact search-result verification by Google Play app ID.
-- Adding Telegram to the workspace and verifying the success notification.
-- Reloading My apps and verifying that Telegram is persisted in the workspace.
+- Filtering the workspace by Instagram.
+- Opening the Instagram overview.
+- Verifying that the app attributes are loaded.
 
 ## What I Would Add With More Time
 
-- A dedicated test workspace with a documented API or stable cleanup contract.
-- Negative cases for invalid URLs, duplicate tracking, and search filtering.
+- Add-app happy path in a controlled AppFollow test environment.
+- Negative cases for empty search, unknown apps, and search filtering.
 - CI workflow with credentials stored in GitHub Actions secrets and Allure report artifacts.
