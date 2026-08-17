@@ -1,0 +1,12 @@
+$ poetry run pytest
+============================= test session starts ==============================
+platform darwin -- Python 3.13.2, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/user/PycharmProjects/test_assignment
+configfile: pyproject.toml
+testpaths: tests
+plugins: playwright-0.7.2, allure-pytest-2.16.0, anyio-4.14.2, base-url-2.1.0
+collected 1 item
+
+tests/test_apps_page.py .                                                [100%]
+
+============================== 1 passed in 15.41s ==============================

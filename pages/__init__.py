@@ -1,1 +1,1 @@
-"""Page objects for the AppFollow UI."""
+"""Page objects for the AppFollow UI"""

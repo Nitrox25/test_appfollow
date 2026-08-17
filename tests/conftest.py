@@ -17,7 +17,7 @@ def authenticated_page(browser: Browser) -> Generator[Page, None, None]:
     password = os.getenv("APPFOLLOW_PASSWORD")
     if not email or not password:
         pytest.fail(
-            "APPFOLLOW_EMAIL and APPFOLLOW_PASSWORD must be set in .env or the environment."
+            "APPFOLLOW_EMAIL and APPFOLLOW_PASSWORD must be set in .env or the environment"
         )
 
     context = browser.new_context(

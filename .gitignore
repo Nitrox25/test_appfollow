@@ -6,4 +6,5 @@ __pycache__/
 .env
 test-results/
 allure-results/
+allure-report/
 report.html

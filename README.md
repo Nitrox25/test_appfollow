@@ -48,9 +48,12 @@ Allure results are created automatically in `allure-results/` for every CLI or P
 
 ## Test Output
 
+- Committed terminal log of the submitted run: `evidence/test-run.log`.
 - Allure result with critical severity and business-readable steps.
 - Screenshot attached to the Allure result after a successful assertion.
 - Trace, screenshot, and video retained in `test-results/` if the test fails.
+
+Generated `allure-results/` and `allure-report/` directories are local artifacts, not source files. In a CI pipeline they should be uploaded as build artifacts or published separately rather than committed to Git.
 
 `allure-pytest` is installed by Poetry and writes `allure-results/`, but the `allure` command is a separate Java CLI.
 
